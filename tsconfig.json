@@ -17,6 +17,7 @@
     "include": [
         "src",
         "notes-cli",
-        "exercises"
-, "pubg-map"    ]
+        "exercises",
+        "pubg-map"
+    ]
 }
