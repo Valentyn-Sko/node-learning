@@ -1,0 +1,24 @@
+export type SpawnType = 'vehicle' | 'boat' | 'glider' | 'secret-room';
+
+export interface GameMap {
+    id: string;
+    name: string;
+    sizeMeters: number;
+    image: string;
+    imageSizePx: number;
+}
+
+export interface Spawn {
+    id: number;
+    mapId: string;
+    type: SpawnType;
+    x: number;
+    y: number;
+    note: string;
+    createdAt: string;
+}
+
+export interface SpawnFile {
+    nextId: number;
+    spawns: Spawn;
+}
