@@ -20,5 +20,5 @@ export interface Spawn {
 
 export interface SpawnFile {
     nextId: number;
-    spawns: Spawn;
+    spawns: Spawn[];
 }
