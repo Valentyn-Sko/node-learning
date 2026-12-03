@@ -1,14 +1,9 @@
 import { createServer } from "node:http";
 import { Router } from "./router.ts";
-import { readJsonBody } from "./helpers/readJson.helper.ts";
 import { sendJson } from "./helpers/sendJson.helper.ts";
 import { HttpError } from "./httpError.ts";
 import { serveStatic } from "./static.ts";
 import { registerMapRoutes } from "./routes/maps.ts";
-
-function delay(ms: number): Promise<void> {
-  return new Promise(resolve => setTimeout(resolve, ms));
-}
 
 export function createApp(options: { publicDir: string }) {
   const router = new Router();

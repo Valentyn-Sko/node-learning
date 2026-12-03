@@ -9,14 +9,8 @@ export function registerMapRoutes(router: Router): void {
     sendJson(res, 200, { maps });
   });
   router.get("/api/maps/:mapId", ({ res, params }) => {
-    console.log(params.mapId);
-    if (params.mapId) {
-      const map = findMap(params.mapId);
-      if (map) {
-        sendJson(res, 200, { map });
-      } else {
-        throw new HttpError(404, "Map not found");
-      }
-    }
+    const map = findMap(params.mapId ?? "");
+    if (!map) throw new HttpError(404, `Карта ${params.mapId} не найдена`);
+    sendJson(res, 200, { map });
   });
 }
