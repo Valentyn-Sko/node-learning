@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "node --test notes-cli/test/*.test.ts exercises/week3/*/test/*.test.ts",
+    "test": "node --test notes-cli/test/*.test.ts exercises/week3/*/test/*.test.ts pubg-map/test/*.test.ts",
     "pubg:dev": "node --watch pubg-map/src/server.ts",
     "check": "npm run typecheck && npm test"
   },

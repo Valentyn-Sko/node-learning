@@ -4,6 +4,7 @@ import { readJsonBody } from "./helpers/readJson.helper.ts";
 import { sendJson } from "./helpers/sendJson.helper.ts";
 import { HttpError } from "./httpError.ts";
 import { serveStatic } from "./static.ts";
+import { registerMapRoutes } from "./routes/maps.ts";
 
 function delay(ms: number): Promise<void> {
   return new Promise(resolve => setTimeout(resolve, ms));
@@ -12,9 +13,11 @@ function delay(ms: number): Promise<void> {
 export function createApp(options: { publicDir: string }) {
   const router = new Router();
 
-  router.get("/api/health", ({ res }) => {
-    sendJson(res, 200, []);
+  router.get("/health", ({ res }) => {
+    sendJson(res, 200, { status: "ok" });
   });
+
+  registerMapRoutes(router);
 
   return createServer(async (req, res) => {
     const started = performance.now();
@@ -45,13 +48,5 @@ export function createApp(options: { publicDir: string }) {
       );
     }
   });
-}
-
-function parseNoteId(raw: string | undefined): number {
-  const id = Number(raw);
-  if (!Number.isSafeInteger(id) || id <= 0) {
-    throw new HttpError(400, "Некорректный ID");
-  }
-  return id;
 }
 
