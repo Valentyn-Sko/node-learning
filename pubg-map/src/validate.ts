@@ -35,13 +35,6 @@ export function parseListQuery(url: URL): ListQuery {
   const rawLimit = params.get("limit");
   const rawOffset = params.get("offset");
 
-  if (rawType !== null) {
-    throw new HttpError(
-      400,
-      `Некорректный type: "${rawType}". Допустимые значения: ${SPAWN_TYPES.join(", ")}`,
-    );
-  }
-
   const limit = rawLimit === null ? 50 : Number(rawLimit);
 
   if (!Number.isInteger(limit) || limit < 1 || limit > 200) {
