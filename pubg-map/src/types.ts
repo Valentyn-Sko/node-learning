@@ -1,4 +1,5 @@
 export type SpawnType = 'vehicle' | 'boat' | 'glider' | 'secret-room';
+export type SpawnInput = Pick<Spawn, 'type' | 'x' | 'y' | 'note'>;
 
 export interface GameMap {
     id: string;

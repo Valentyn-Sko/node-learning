@@ -1,6 +1,5 @@
 import { HttpError } from "./httpError.ts";
-
-export type SpawnType = 'vehicle' | 'boat' | 'glider' | 'secret-room';
+import type { GameMap, SpawnInput, SpawnType } from "./types.ts";
 
 interface ListQuery {
   type?: SpawnType;
@@ -9,56 +8,113 @@ interface ListQuery {
 }
 
 const SPAWN_TYPES: SpawnType[] = [
-  'vehicle',
-  'boat',
-  'glider',
-  'secret-room',
+  "vehicle",
+  "boat",
+  "glider",
+  "secret-room",
 ] as const;
-
 
 export type SpawnTypes = (typeof SPAWN_TYPES)[number];
 
 function isSpawnType(value: string): value is SpawnTypes {
-  return SPAWN_TYPES.some(filter => filter === value);
+  return SPAWN_TYPES.some((filter) => filter === value);
 }
 
 export function parseListQuery(url: URL): ListQuery {
   const params = url.searchParams;
 
-   const rawType = params.get('type');
+  const rawType = params.get("type");
 
   if (rawType !== null && !isSpawnType(rawType)) {
     throw new HttpError(
-      404,
-      `Некорректный type: "${rawType}". Допустимые значения: ${SPAWN_TYPES.join(', ')}`
+      400,
+      `Некорректный type: "${rawType}". Допустимые значения: ${SPAWN_TYPES.join(", ")}`,
     );
   }
 
+  const rawLimit = params.get("limit");
+  const rawOffset = params.get("offset");
 
-  const rawLimit = params.get('limit');
-  const rawOffset = params.get('offset');
-
-  if (rawType !== null && !SPAWN_TYPES.includes(rawType as SpawnType)) {
-    throw new HttpError(404,
-      `Некорректный type: "${rawType}". Допустимые значения: ${SPAWN_TYPES.join(', ')}`
+  if (rawType !== null) {
+    throw new HttpError(
+      400,
+      `Некорректный type: "${rawType}". Допустимые значения: ${SPAWN_TYPES.join(", ")}`,
     );
   }
 
   const limit = rawLimit === null ? 50 : Number(rawLimit);
 
   if (!Number.isInteger(limit) || limit < 1 || limit > 200) {
-    throw new HttpError(404, 'Параметр limit должен быть целым числом от 1 до 200');
+    throw new HttpError(
+      400,
+      "Параметр limit должен быть целым числом от 1 до 200",
+    );
   }
 
   const offset = rawOffset === null ? 0 : Number(rawOffset);
 
   if (!Number.isInteger(offset) || offset < 0) {
-    throw new HttpError(404, 'Параметр offset должен быть целым неотрицательным числом');
+    throw new HttpError(
+      400,
+      "Параметр offset должен быть целым неотрицательным числом",
+    );
   }
 
   return {
-    ...(rawType !== null ? { type: rawType as SpawnType } : {}),
+    ...(rawType !== null ? { type: rawType } : {}),
     limit,
     offset,
+  };
+}
+
+export function parseSpawnInput(body: unknown, map: GameMap): SpawnInput {
+  if (typeof body !== "object" || body === null || Array.isArray(body)) {
+    throw new HttpError(400, "Тело запроса должно быть объектом");
+  }
+
+  const data = body as Record<string, unknown>;
+
+  if (typeof data.type !== "string" || !isSpawnType(data.type)) {
+    throw new HttpError(400, "Некорректный type");
+  }
+
+  function validateCoordinate(value: unknown, name: string): number {
+    if (
+      typeof value !== "number" ||
+      !Number.isFinite(value) ||
+      value < 0 ||
+      value > map.sizeMeters
+    ) {
+      throw new HttpError(
+        400,
+        `Координата ${name} должна быть числом от 0 до ${map.sizeMeters}`,
+      );
+    }
+
+    return value;
+  }
+
+  const x = validateCoordinate(data.x, "x");
+  const y = validateCoordinate(data.y, "y");
+
+  let note: string | undefined;
+
+  if (data.note !== undefined) {
+    if (typeof data.note !== "string") {
+      throw new HttpError(400, "Поле note должно быть строкой");
+    }
+
+    note = data.note.trim();
+
+    if (note.length > 200) {
+      throw new HttpError(400, "Поле note не должно превышать 200 символов");
+    }
+  }
+
+  return {
+    type: data.type,
+    x,
+    y,
+    note: note ?? "",
   };
 }
