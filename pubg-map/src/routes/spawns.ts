@@ -81,7 +81,13 @@ export function registerSpawnRoutes(router: Router, store: SpawnStore) {
 
     // DELETE /api/maps/:mapId/spawns/:id
     router.delete("/api/maps/:mapId/spawns/:id", async ({ params, res }) => {
-        const map = findMap(params.mapId);
+         const mapId = params.mapId;
+
+        if (!mapId) {
+            throw new HttpError(400, "Не указан ID карты");
+        }
+
+        const map = findMap(mapId);
 
         if (!map) {
             throw new HttpError(404, "Карта не найдена");
