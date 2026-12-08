@@ -6,10 +6,7 @@ import { serveStatic } from "./static.ts";
 import { registerMapRoutes } from "./routes/maps.ts";
 import { registerSpawnRoutes } from "./routes/spawns.ts";
 import { load } from "./storage.ts";
-import type { SpawnFile } from "./types.ts";
-import path from "node:path";
-
-
+import type { SpawnFile, SpawnStore } from "./types.ts";
 
 export function createApp(options: {
     publicDir: string;
@@ -20,7 +17,7 @@ export function createApp(options: {
     let data: SpawnFile | null = null;
     let loading: Promise<SpawnFile> | null = null;
 
-    const store = {
+    const store: SpawnStore = {
         dataFile: options.dataFile,
 
         async getData(): Promise<SpawnFile> {
@@ -42,12 +39,6 @@ export function createApp(options: {
             data = newData;
         }
     };
-    const dataFile = path.join(
-        import.meta.dirname,
-        "..",
-        "data",
-        "spawns.json"
-    );
 
     router.get("/health", ({ res }) => {
         sendJson(res, 200, { status: "ok" });
