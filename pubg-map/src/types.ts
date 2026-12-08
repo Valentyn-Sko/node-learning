@@ -23,3 +23,9 @@ export interface SpawnFile {
     nextId: number;
     spawns: Spawn[];
 }
+
+export interface ListQuery {
+  type?: SpawnType;
+  limit: number;
+  offset: number;
+}
