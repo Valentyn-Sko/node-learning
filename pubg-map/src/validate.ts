@@ -10,7 +10,7 @@ const SPAWN_TYPES: SpawnType[] = [
 
 export type SpawnTypes = (typeof SPAWN_TYPES)[number];
 
-function isSpawnType(value: string): value is SpawnTypes {
+export function isSpawnType(value: string): value is SpawnTypes {
   return SPAWN_TYPES.some((filter) => filter === value);
 }
 
