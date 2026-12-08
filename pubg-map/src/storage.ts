@@ -34,7 +34,7 @@ export async function load(file: string): Promise<SpawnFile> {
 
 export async function save(file: string, data: SpawnFile): Promise<void> {
     await mkdir(path.dirname(file), { recursive: true });
-    const json = JSON.stringify(data ?? { nextId: 1, spawns: [] }, null, 2);
+    const json = JSON.stringify(data, null, 2);
     const tmp = `${file}.tmp`;
     await writeFile(tmp, json, 'utf8');
     await rename(tmp, file); 
@@ -55,7 +55,7 @@ function isSpawn(x: unknown): x is Spawn {
     typeof x === 'object' && x !== null &&
     'id' in x && typeof x.id === 'number' &&
     'mapId' in x && typeof x.mapId === 'string' &&
-    'type' in x && isSpawnType(x.type as SpawnType) &&
+    'type' in x && typeof x.type === 'string' && isSpawnType(x.type) &&
     'x' in x && typeof x.x === 'number' &&
     'y' in x && typeof x.y === 'number' &&
     'note' in x && typeof x.note === 'string' &&
