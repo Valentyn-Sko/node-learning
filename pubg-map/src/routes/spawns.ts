@@ -1,4 +1,3 @@
-import type { SpawnStore } from "../app.ts";
 import { readJsonBody } from "../helpers/readJson.helper.ts";
 import { sendJson } from "../helpers/sendJson.helper.ts";
 import { HttpError } from "../httpError.ts";
@@ -6,6 +5,7 @@ import { findMap } from "../maps.ts";
 import { Router } from "../router.ts";
 import { listSpawns, addSpawn, removeSpawn } from "../spawns.ts";
 import { enqueueSave } from "../storage.ts";
+import type { SpawnStore } from "../types.ts";
 import { parseListQuery, parseSpawnInput } from "../validate.ts";
 
 

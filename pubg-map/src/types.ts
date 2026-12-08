@@ -29,3 +29,9 @@ export interface ListQuery {
   limit: number;
   offset: number;
 }
+
+export interface SpawnStore {
+    getData: () => Promise<SpawnFile>;
+    setData: (data: SpawnFile) => void;
+    dataFile: string;
+}

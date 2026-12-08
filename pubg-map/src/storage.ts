@@ -1,6 +1,6 @@
 import { readFile, writeFile, rename, mkdir } from 'node:fs/promises';
 import path from 'node:path';
-import type { Spawn, SpawnFile, SpawnType } from './types.ts';
+import type { Spawn, SpawnFile } from './types.ts';
 import { isSpawnType } from './validate.ts';
 
 

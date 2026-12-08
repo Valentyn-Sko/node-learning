@@ -9,36 +9,25 @@ import { load } from "./storage.ts";
 import type { SpawnFile } from "./types.ts";
 import path from "node:path";
 
-export interface SpawnStore {
-    getData: () => Promise<SpawnFile>;
-    setData: (data: SpawnFile) => void;
+
+
+export function createApp(options: {
+    publicDir: string;
     dataFile: string;
-}
+}) {
+   const router = new Router();
 
-export function createApp(options: { publicDir: string }) {
-    const dataFile = path.join(
-        import.meta.dirname,
-        "..",
-        "data",
-        "spawns.json"
-    );
-    const router = new Router();
-
-    // Состояние принадлежит конкретному экземпляру приложения.
     let data: SpawnFile | null = null;
     let loading: Promise<SpawnFile> | null = null;
 
-    const store: SpawnStore = {
-        dataFile: dataFile,
+    const store = {
+        dataFile: options.dataFile,
 
-        async getData() {
-            if (data !== null) {
-                return data;
-            }
+        async getData(): Promise<SpawnFile> {
+            if (data !== null) return data;
 
-            // Не допускаем несколько одновременных load().
             if (!loading) {
-                loading = load(dataFile);
+                loading = load(options.dataFile);
             }
 
             try {
@@ -49,10 +38,16 @@ export function createApp(options: { publicDir: string }) {
             }
         },
 
-        setData(newData) {
+        setData(newData: SpawnFile) {
             data = newData;
         }
     };
+    const dataFile = path.join(
+        import.meta.dirname,
+        "..",
+        "data",
+        "spawns.json"
+    );
 
     router.get("/health", ({ res }) => {
         sendJson(res, 200, { status: "ok" });
