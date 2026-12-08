@@ -1,22 +1,14 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
-import {
-  addSpawn,
-  removeSpawn,
-  listSpawns,
-} from '../src/spawns.js';
-
-import {
-  ConflictError,
-  NotFoundError,
-} from '../src/httpError.js';
 
 import type {
   Spawn,
   SpawnFile,
   SpawnInput,
 } from '../src/types.js';
+import { addSpawn, removeSpawn, listSpawns } from '../src/spawns.ts';
+import { ConflictError, NotFoundError } from '../src/httpError.ts';
 
 function createSpawn(overrides: Partial<Spawn> = {}): Spawn {
   return {
