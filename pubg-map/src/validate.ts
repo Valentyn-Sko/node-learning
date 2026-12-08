@@ -1,11 +1,5 @@
 import { HttpError } from "./httpError.ts";
-import type { GameMap, SpawnInput, SpawnType } from "./types.ts";
-
-interface ListQuery {
-  type?: SpawnType;
-  limit: number;
-  offset: number;
-}
+import type { GameMap, ListQuery, SpawnInput, SpawnType } from "./types.ts";
 
 const SPAWN_TYPES: SpawnType[] = [
   "vehicle",
