@@ -105,3 +105,24 @@ export function parseSpawnInput(body: unknown, map: GameMap): SpawnInput {
     note: note ?? "",
   };
 }
+
+
+export function getEnvNumber(envName: string, fallback: number): number {
+  const raw = process.env[envName]?.trim();
+  if (!raw) {
+    return fallback;
+  }
+  const num = Number(raw);
+  if (!Number.isInteger(num) || Number.isNaN(num)) {
+    throw new Error(`Переменная ${ envName } должна быть числом, получено: ${ raw} `);
+  }
+  return num;
+}
+
+export function getEnvString(
+    name: string,
+    defaultValue: string
+): string {
+    const value = process.env[name]?.trim();
+    return value || defaultValue;
+}

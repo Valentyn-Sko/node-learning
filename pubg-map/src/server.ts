@@ -1,13 +1,24 @@
 import path from 'node:path';
 import { createApp } from './app.ts';
+import { getEnvNumber, getEnvString } from './validate.ts';
 
+const rootDir = path.join(import.meta.dirname, '..');
+
+const port = getEnvNumber('PORT', 3000);
+const dataFile = getEnvString(
+    'DATA_FILE',
+    path.join(rootDir, 'data', 'spawns.json')
+);
 
 const server = createApp({
-    publicDir: path.join(import.meta.dirname, "..", "public"),
-    dataFile: path.join(import.meta.dirname, "..", "data", "spawns.json")
+    publicDir: path.join(rootDir, 'public'),
+    dataFile
 });
 
-server.listen(3000, () => console.log('http://localhost:3000'));
+
+server.listen(port, () => {
+    console.log(`http://localhost:${port}`);
+});
 
 function shutdown(signal: string) {
   console.log(`${signal}: закрываю сервер...`);
