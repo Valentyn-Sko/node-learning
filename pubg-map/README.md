@@ -13,7 +13,7 @@ npm install
 Запустить сервер (используй соответствующий скрипт из `package.json`):
 
 ```bash
-node pubg:dev
+npm run pubg:dev
 ```
 
 По умолчанию сервер доступен по адресу:
@@ -25,7 +25,7 @@ node pubg:dev
 | Переменная | По умолчанию | Описание |
 |---|---|---|
 | `PORT` | `3000` | Порт HTTP-сервера |
-| `DATA_FILE` | `data/spawns.json` | Путь к файлу хранения спавнов |
+| `DATA_FILE` | `pubg-map/data/spawns.json` | Путь к файлу хранения спавнов |
 
 Пример запуска:
 
@@ -44,6 +44,89 @@ PORT=4000 DATA_FILE=./data/test.json node --watch pubg-map/src/server.ts
 ```json
 {
   "status": "ok"
+}
+```
+
+### Получение списка карт
+
+`GET /api/maps`
+
+Возвращает список всех доступных карт.
+
+Пример:
+
+```bash
+curl http://localhost:3000/api/maps
+```
+
+Ответ `200`:
+
+```json
+{
+  "maps": [
+    {
+      "id": "erangel",
+      "name": "Erangel",
+      "sizeMeters": 8000,
+      "image": "/maps/Erangel_Main_Low_Res.png",
+      "imageSizePx": 4096
+    },
+    {
+      "id": "miramar",
+      "name": "Miramar",
+      "sizeMeters": 8000,
+      "image": "/maps/Miramar_Main_Low_Res.png",
+      "imageSizePx": 4096
+    },
+    {
+      "id": "sanhok",
+      "name": "Sanhok",
+      "sizeMeters": 4000,
+      "image": "/maps/Sanhok_Main_Low_Res.png",
+      "imageSizePx": 4096
+    },
+    {
+      "id": "karakin",
+      "name": "Karakin",
+      "sizeMeters": 2000,
+      "image": "/maps/Karakin_Main_Low_Res.png",
+      "imageSizePx": 4096
+    }
+  ]
+}
+```
+
+### Получение информации о карте
+
+`GET /api/maps/:mapId`
+
+Возвращает информацию о конкретной карте.
+
+Пример:
+
+```bash
+curl http://localhost:3000/api/maps/erangel
+```
+
+Ответ `200`:
+
+```json
+{
+  "map": {
+    "id": "erangel",
+    "name": "Erangel",
+    "sizeMeters": 8000,
+    "image": "/maps/Erangel_Main_Low_Res.png",
+    "imageSizePx": 4096
+  }
+}
+```
+
+Если карта не найдена, возвращается `404 Not Found`:
+
+```json
+{
+  "error": "Карта unknown-map не найдена"
 }
 ```
 
