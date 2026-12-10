@@ -10,7 +10,7 @@ describe("findMap", () => {
       id: "erangel",
       name: "Erangel",
       sizeMeters: 8000,
-      image: "/maps/erangel.jpg",
+      image: "/maps/Erangel_Main_Low_Res.png",
       imageSizePx: 4096,
     });
   });

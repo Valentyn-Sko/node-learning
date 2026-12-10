@@ -4,6 +4,9 @@ const noteInput = document.getElementById('spawn-note');
 const typeSelect = document.getElementById('spawn-type');
 const statusEl = document.getElementById('status');
 
+const addMode = document.getElementById('add-mode');
+const rulerMode = document.getElementById('ruler-mode');
+
 const leafletMap = L.map('map', {
     crs: L.CRS.Simple,
     minZoom: -4,
@@ -11,6 +14,7 @@ const leafletMap = L.map('map', {
 });
 let overlay = null;
 let currentMap = null;
+let rulerStart = null;
 
 const TYPE_COLORS = {
     vehicle: '#e74c3c',
@@ -20,8 +24,11 @@ const TYPE_COLORS = {
 };
 
 const spawnLayer = L.layerGroup().addTo(leafletMap);
+const rulerLayer = L.layerGroup().addTo(leafletMap);
 
 function showMap(m) {
+    rulerLayer.clearLayers();
+    rulerStart = null;
     const bounds = [
         [0, 0],
         [m.sizeMeters, m.sizeMeters]
@@ -116,44 +123,85 @@ async function init() {
         if (m) showMap(m);
     });
 
+    addMode.addEventListener('change', () => {
+        if (addMode.checked) {
+            rulerMode.checked = false;
+        }
+    });
+
+    rulerMode.addEventListener('change', () => {
+        if (rulerMode.checked) {
+            addMode.checked = false;
+        }
+    });
+
     showMap(maps[0]);
 
     leafletMap.on('click', async (e) => {
-        if (!document.getElementById('add-mode').checked) return;
+        if (addMode.checked) {
+            const {
+                x,
+                y
+            } = fromLatLng(e.latlng, currentMap.sizeMeters);
+            const body = {
+                type: typeSelect.value,
+                x: Math.round(x),
+                y: Math.round(y),
+                note: noteInput.value,
+            };
 
-        const {
-            x,
-            y
-        } = fromLatLng(e.latlng, currentMap.sizeMeters);
-        const body = {
-            type: typeSelect.value,
-            x: Math.round(x),
-            y: Math.round(y),
-            note: noteInput.value,
-        };
-
-
-        try {
-            const res = await fetch(`/api/maps/${currentMap.id}/spawns`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(body),
-            });
-            if (res.ok) {
-                noteInput.value = '';
-                statusEl.textContent = 'Добавлено';
-                loadSpawns(currentMap).catch(console.error);
-            } else {
-                const {
-                    error
-                } = await res.json();
-                statusEl.textContent = error;
-
+            try {
+                const res = await fetch(`/api/maps/${currentMap.id}/spawns`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(body),
+                });
+                if (res.ok) {
+                    noteInput.value = '';
+                    statusEl.textContent = 'Добавлено';
+                    loadSpawns(currentMap).catch(console.error);
+                } else {
+                    const {
+                        error
+                    } = await res.json();
+                    statusEl.textContent = error;
+                }
+            } catch {
+                statusEl.textContent = 'Сервер недоступен';
             }
-        } catch {
-            statusEl.textContent = 'Сервер недоступен';
+        } else if (rulerMode.checked) {
+
+            if (rulerStart === null) {
+                rulerLayer.clearLayers();
+                rulerStart = e.latlng;
+                L.circleMarker(e.latlng, {
+                        radius: 3,
+                        color: '#18aa13',
+                        bubblingMouseEvents: false
+                    })
+                    .addTo(rulerLayer);
+            } else {
+
+                L.circleMarker(e.latlng, {
+                        radius: 3,
+                        color: '#18aa13',
+                        bubblingMouseEvents: false
+                    })
+                    .addTo(rulerLayer);
+
+                const meters = Math.hypot(rulerStart.lng - e.latlng.lng, rulerStart.lat - e.latlng.lat);
+
+                L.polyline([rulerStart, e.latlng]).bindTooltip(`${Math.round(meters)} м`, {
+                    permanent: true
+                }).addTo(rulerLayer);
+
+                rulerStart = null;
+            }
+
+
+
         }
     });
 }
