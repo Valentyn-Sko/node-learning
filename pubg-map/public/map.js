@@ -52,9 +52,20 @@ async function loadSpawns(m) {
         const popup = document.createElement('div');
         popup.textContent = `${s.type} (x: ${s.x}, y: ${s.y}) ${s.note}`;
 
+        const deleteButton = document.createElement('button');
+        deleteButton.textContent = 'Удалить';
+        deleteButton.addEventListener('click', async () => {
+            if (!confirm('Удалить этот спавн?')) return;
+            deleteSpawn(s, m);
+        });
+
+        popup.appendChild(document.createElement('br'));
+        popup.appendChild(deleteButton);
+
         L.circleMarker(toLatLng(s, m.sizeMeters), {
                 radius: 6,
                 color: TYPE_COLORS[s.type],
+                bubblingMouseEvents: false,
             })
             .bindPopup(popup)
             .addTo(spawnLayer);
@@ -67,6 +78,20 @@ async function loadSpawns(m) {
 
 function toLatLng(spawn, sizeMeters) {
     return [sizeMeters - spawn.y, spawn.x]; // [lat, lng]
+}
+
+async function deleteSpawn(s, m) {
+    ///api/maps/:mapId/spawns/:id
+    const response = await fetch(`/api/maps/${m.id}/spawns/${s.id}`, {
+        method: 'DELETE',
+    });
+
+    if (!response.ok) {
+        alert('Не удалось удалить спавн');
+        return;
+    }
+
+    await loadSpawns(m);
 }
 
 function fromLatLng(latlng, sizeMeters) {
@@ -108,24 +133,27 @@ async function init() {
         };
 
 
-        const res = await fetch(`/api/maps/${currentMap.id}/spawns`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(body),
-        });
+        try {
+            const res = await fetch(`/api/maps/${currentMap.id}/spawns`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(body),
+            });
+            if (res.ok) {
+                noteInput.value = '';
+                statusEl.textContent = 'Добавлено';
+                loadSpawns(currentMap).catch(console.error);
+            } else {
+                const {
+                    error
+                } = await res.json();
+                statusEl.textContent = error;
 
-        if (res.ok) {
-            noteInput.value = '';
-            statusEl.textContent = 'Добавлено';
-            loadSpawns(currentMap).catch(console.error);
-        } else {
-            const {
-                error
-            } = await res.json();
-            statusEl.textContent = error;
-
+            }
+        } catch {
+            statusEl.textContent = 'Сервер недоступен';
         }
     });
 }
