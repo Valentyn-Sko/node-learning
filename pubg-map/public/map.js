@@ -17,6 +17,35 @@ function showMap(m) {
     overlay = L.imageOverlay(m.image, bounds).addTo(leafletMap);
     leafletMap.fitBounds(bounds);
     currentMap = m;
+
+    loadSpawns(m).catch(console.error);
+}
+
+async function loadSpawns(m) {
+    const res = await fetch(`/api/maps/${m.id}/spawns?limit=200`);
+    if (!res.ok) {
+        console.error('Не удалось загрузить спавны', res.status);
+        return;
+    }
+    const { items, total } = await res.json();
+
+    spawnLayer.clearLayers();
+
+    for (const s of items) {
+        const popup = document.createElement('div');
+        popup.textContent = `${s.type} (x: ${s.x}, y: ${s.y}) ${s.note}`;
+
+        L.circleMarker(toLatLng(s, m.sizeMeters), {
+            radius: 6,
+            color: TYPE_COLORS[s.type],
+        })
+            .bindPopup(popup)
+            .addTo(spawnLayer);
+    }
+
+    if (total > items.length) {
+        console.warn(`Показано ${items.length} из ${total}`);
+    }
 }
 
 function toLatLng(spawn, sizeMeters) {
@@ -47,9 +76,18 @@ async function init() {
 
     showMap(maps[0]);
 
-    leafletMap.on('click', (e) => {
-
-    });
+  leafletMap.on('click', (e) => {
+    console.log(fromLatLng(e.latlng, currentMap.sizeMeters));
+});
 }
+
+const TYPE_COLORS = {
+  vehicle: '#e74c3c',
+  boat: '#3498db',
+  glider: '#f1c40f',
+  'secret-room': '#9b59b6',
+};
+
+const spawnLayer = L.layerGroup().addTo(leafletMap);
 
 init();
