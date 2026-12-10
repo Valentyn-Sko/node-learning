@@ -1,5 +1,9 @@
 const select = document.getElementById('map-select');
 
+const noteInput = document.getElementById('spawn-note');
+const typeSelect = document.getElementById('spawn-type');
+const statusEl = document.getElementById('status');
+
 const leafletMap = L.map('map', {
     crs: L.CRS.Simple,
     minZoom: -4,
@@ -7,6 +11,15 @@ const leafletMap = L.map('map', {
 });
 let overlay = null;
 let currentMap = null;
+
+const TYPE_COLORS = {
+    vehicle: '#e74c3c',
+    boat: '#3498db',
+    glider: '#f1c40f',
+    'secret-room': '#9b59b6',
+};
+
+const spawnLayer = L.layerGroup().addTo(leafletMap);
 
 function showMap(m) {
     const bounds = [
@@ -27,7 +40,11 @@ async function loadSpawns(m) {
         console.error('Не удалось загрузить спавны', res.status);
         return;
     }
-    const { items, total } = await res.json();
+    const {
+        items,
+        total
+    } = await res.json();
+    if (currentMap !== m) return;
 
     spawnLayer.clearLayers();
 
@@ -36,9 +53,9 @@ async function loadSpawns(m) {
         popup.textContent = `${s.type} (x: ${s.x}, y: ${s.y}) ${s.note}`;
 
         L.circleMarker(toLatLng(s, m.sizeMeters), {
-            radius: 6,
-            color: TYPE_COLORS[s.type],
-        })
+                radius: 6,
+                color: TYPE_COLORS[s.type],
+            })
             .bindPopup(popup)
             .addTo(spawnLayer);
     }
@@ -76,18 +93,42 @@ async function init() {
 
     showMap(maps[0]);
 
-  leafletMap.on('click', (e) => {
-    console.log(fromLatLng(e.latlng, currentMap.sizeMeters));
-});
+    leafletMap.on('click', async (e) => {
+        if (!document.getElementById('add-mode').checked) return;
+
+        const {
+            x,
+            y
+        } = fromLatLng(e.latlng, currentMap.sizeMeters);
+        const body = {
+            type: typeSelect.value,
+            x: Math.round(x),
+            y: Math.round(y),
+            note: noteInput.value,
+        };
+
+
+        const res = await fetch(`/api/maps/${currentMap.id}/spawns`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(body),
+        });
+
+        if (res.ok) {
+            noteInput.value = '';
+            statusEl.textContent = 'Добавлено';
+            loadSpawns(currentMap).catch(console.error);
+        } else {
+            const {
+                error
+            } = await res.json();
+            statusEl.textContent = error;
+
+        }
+    });
 }
 
-const TYPE_COLORS = {
-  vehicle: '#e74c3c',
-  boat: '#3498db',
-  glider: '#f1c40f',
-  'secret-room': '#9b59b6',
-};
-
-const spawnLayer = L.layerGroup().addTo(leafletMap);
 
 init();
