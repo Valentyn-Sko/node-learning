@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <title>PUBG Spawn Map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <select id="map-select"></select>
+  <label><input type="checkbox" id="add-mode"> Добавлять точки</label>
+  <select id="spawn-type">
+    <option value="vehicle">Машина</option>
+    <option value="boat">Лодка</option>
+    <option value="glider">Глайдер</option>
+    <option value="secret-room">Секретная комната</option>
+  </select>
+  <input id="spawn-note" placeholder="Заметка (необязательно)" maxlength="200">
+  <label><input type="checkbox" id="ruler-mode"> Линейка</label>
+  <span id="status"></span>
+  <div id="map"></div>
+
+  <!-- Сначала Leaflet (создаёт глобальный L), потом наш код -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/map.js"></script>
+</body>
+
+</html>
