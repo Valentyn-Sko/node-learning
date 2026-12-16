@@ -11,13 +11,4 @@ app.get("/hello/:name", async (req) => {
   return { message: `Привет, ${name}` };
 });
 
-app.get("/todos", async () => {
-  return { items: todos };
-});
-
-app.post("/todos", async (req, reply) => {
-  const todo = create(req.body);
-  return reply.code(201).header("location", `/todos/${todo.id}`).send(todo);
-});
-
 await app.listen({ port: 3000, host: "127.0.0.1" });
