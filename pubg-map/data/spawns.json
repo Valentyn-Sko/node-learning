@@ -1,0 +1,158 @@
+{
+  "nextId": 20,
+  "spawns": [
+    {
+      "type": "vehicle",
+      "x": 500,
+      "y": 500,
+      "note": "верхний левый",
+      "id": 1,
+      "mapId": "erangel",
+      "createdAt": "2026-12-10T10:55:22.774Z"
+    },
+    {
+      "type": "boat",
+      "x": 7500,
+      "y": 7500,
+      "note": "нижний правый",
+      "id": 2,
+      "mapId": "erangel",
+      "createdAt": "2026-12-10T10:55:30.583Z"
+    },
+    {
+      "type": "glider",
+      "x": 4000,
+      "y": 4000,
+      "note": "центр",
+      "id": 3,
+      "mapId": "erangel",
+      "createdAt": "2026-12-10T10:55:40.347Z"
+    },
+    {
+      "type": "vehicle",
+      "x": 4384,
+      "y": 1520,
+      "note": "",
+      "id": 4,
+      "mapId": "erangel",
+      "createdAt": "2026-12-10T11:14:44.108Z"
+    },
+    {
+      "type": "vehicle",
+      "x": 2352,
+      "y": 4512,
+      "note": "",
+      "id": 5,
+      "mapId": "erangel",
+      "createdAt": "2026-12-10T11:15:38.047Z"
+    },
+    {
+      "type": "vehicle",
+      "x": 1440,
+      "y": 3600,
+      "note": "",
+      "id": 6,
+      "mapId": "erangel",
+      "createdAt": "2026-12-10T11:15:41.768Z"
+    },
+    {
+      "type": "vehicle",
+      "x": 624,
+      "y": 544,
+      "note": "",
+      "id": 8,
+      "mapId": "erangel",
+      "createdAt": "2026-12-10T11:17:41.468Z"
+    },
+    {
+      "type": "vehicle",
+      "x": 568,
+      "y": 520,
+      "note": "",
+      "id": 9,
+      "mapId": "erangel",
+      "createdAt": "2026-12-10T11:17:59.632Z"
+    },
+    {
+      "type": "vehicle",
+      "x": 600,
+      "y": 568,
+      "note": "",
+      "id": 10,
+      "mapId": "erangel",
+      "createdAt": "2026-12-10T11:18:00.397Z"
+    },
+    {
+      "type": "vehicle",
+      "x": 540,
+      "y": 624,
+      "note": "",
+      "id": 12,
+      "mapId": "erangel",
+      "createdAt": "2026-12-10T11:18:02.632Z"
+    },
+    {
+      "type": "vehicle",
+      "x": 2616,
+      "y": 1592,
+      "note": "",
+      "id": 13,
+      "mapId": "erangel",
+      "createdAt": "2026-12-10T11:19:26.183Z"
+    },
+    {
+      "type": "vehicle",
+      "x": 2448,
+      "y": 1536,
+      "note": "",
+      "id": 14,
+      "mapId": "erangel",
+      "createdAt": "2026-12-10T11:19:27.700Z"
+    },
+    {
+      "type": "vehicle",
+      "x": 3344,
+      "y": 2176,
+      "note": "",
+      "id": 15,
+      "mapId": "erangel",
+      "createdAt": "2026-12-10T11:21:27.460Z"
+    },
+    {
+      "type": "vehicle",
+      "x": 3888,
+      "y": 2176,
+      "note": "",
+      "id": 16,
+      "mapId": "erangel",
+      "createdAt": "2026-12-10T11:21:29.905Z"
+    },
+    {
+      "type": "secret-room",
+      "x": 4976,
+      "y": 1648,
+      "note": "",
+      "id": 17,
+      "mapId": "erangel",
+      "createdAt": "2026-12-10T11:22:05.334Z"
+    },
+    {
+      "type": "secret-room",
+      "x": 5664,
+      "y": 1440,
+      "note": "",
+      "id": 18,
+      "mapId": "erangel",
+      "createdAt": "2026-12-10T11:22:06.759Z"
+    },
+    {
+      "type": "vehicle",
+      "x": 760,
+      "y": 618,
+      "note": "",
+      "id": 19,
+      "mapId": "karakin",
+      "createdAt": "2026-12-10T13:49:19.342Z"
+    }
+  ]
+}
