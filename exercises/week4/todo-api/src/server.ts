@@ -1,9 +1,14 @@
 import { buildApp } from './app.ts';
 
-const app = buildApp({ logger: true });
+const app = await buildApp({
+  logger: true,
+});
 
 try {
-  await app.listen({ port: 3000, host: '127.0.0.1' });
+  await app.listen({
+    port: Number(process.env.PORT ?? 3000),
+    host: '127.0.0.1',
+  });
 } catch (error) {
   app.log.error(error);
   process.exit(1);
