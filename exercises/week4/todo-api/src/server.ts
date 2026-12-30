@@ -1,8 +1,6 @@
 import { buildApp } from './app.ts';
 
-const app = await buildApp({
-  logger: true,
-});
+const app = await buildApp({ logger: true, apiKey: process.env.API_KEY });
 
 try {
   await app.listen({
